@@ -2,6 +2,40 @@
 
 Changes made in Webflow to resolve SE Ranking site-audit issues. All were published to yegcustomwindows.ca and www.yegcustomwindows.ca.
 
+## 2026-12-02: Alt text missing (site-wide)
+
+SE Ranking flagged images without alt text on 20 pages (home, about, promo, our-work, catalogue, contact, every service and location page, and both blog posts).
+
+- **Site assets:** set alt text on 20 image assets in the Webflow asset library. Every static image element on the site uses "inherit" alt, so these apply wherever the image appears.
+
+  | Asset | Alt |
+  |---|---|
+  | `Hero.webp` (home + location hero) | Large windows looking out onto trees |
+  | `44.webp` (about, our-work, contact, blog hero) | Wood front door and black-framed windows on a stone house exterior |
+  | `44.webp` (catalogue hero) | Bright sunroom with black-framed windows and a patio door |
+  | `61BRbOphu+L Background Removed…webp` | Canadian and Alberta flags |
+  | `Placeholder Image.webp` (about) | Installer using a drill to fit a new window frame |
+  | `Placeholder Image.webp` (home/location feature) | Floor-to-ceiling white uPVC windows and patio door overlooking a garden |
+  | `Placeholder Image.webp` (contact) | Map pin marking the YEG Custom Windows location |
+  | `Screenshot 2026-09-25 at 9.47.59 AM.webp` | Couple enjoying the view through energy-efficient windows, with ENERGY STAR badge |
+  | `edmonton-174104_1280.webp` | Edmonton downtown skyline |
+  | `Column.webp` (location template) | Street map |
+  | `Checkmark.webp` (promo) | Checkmark |
+  | `electrical-energy.svg` | Energy efficiency icon |
+  | 5 logo copies (`…ChatGPT Image Sep 14…webp`) | YEG Custom Windows logo |
+  | Unused starter files (`Starter+Project+blur.webp`, `Placeholder Image - Landscape.svg`, `image.svg`) | Generic descriptions |
+
+- **CMS images:** the CMS image fields had no alt, and the bound image elements (`about_image`, `work_image`, `services_image`, `product7_image`, `catalogue_image`, `works_link-image`) inherit the CMS alt. Added alt to every image in:
+  - **Services** (6 items): e.g. "Basement egress window with window well", "Sliding patio door with screen door".
+  - **Offers** (4 items): e.g. "Foggy and broken window glass repair offer".
+  - **Catalogues** (15 items, thumbnail + gallery): the product name, e.g. "Bay window", "Doorlite collection entry door, style 3".
+  - **Our Works** (6 items, main image + 70 gallery photos): described from the photo's subject, e.g. "Window replacement, before" / "after", "Double entry door with two sidelites", "Basement egress window installation, photo 4".
+  - Side effect: Webflow's API requires the image URL with the alt, so it re-imported each CMS image as a new file (same image, new file ID and URL). The Sealed Unit and Cracked Glass project main images were both `image18.jpeg`; Webflow mapped both to the same file, which indicates they were identical uploads.
+- **Meta Pixel `<noscript>` image** in the /promo head code: added `alt=""` (decorative 1x1 pixel).
+- **Restored noindex on /promo:** the `<meta name="robots" content="noindex, follow">` added on 2026-11-19 had been overwritten when the Meta Pixel was pasted in (same as /thanks). Re-added it above the pixel code.
+- Checked every page's image elements: none override alt with empty text.
+- Published CMS items and the site to yegcustomwindows.ca and www.yegcustomwindows.ca.
+
 ## 2026-11-26: /thanks page audit issues
 
 - **Multiple H1 tags:** the hidden catalogue section on /thanks had a CMS card heading set to H1 (style `heading-style-h5`). Changed it to H3, so "We will give you a call shortly!" is the only H1.
