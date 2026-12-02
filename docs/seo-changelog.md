@@ -2,6 +2,21 @@
 
 Changes made in Webflow to resolve SE Ranking site-audit issues. All were published to yegcustomwindows.ca and www.yegcustomwindows.ca.
 
+## 2026-12-02: Image too big, and alt text on the replaced images
+
+SE Ranking flagged three oversized PNG photos in the CMS: the **Storm & Entry Doors** service image (`SLIDING-DOOR_1.png`, shown on most pages through the services list) and two photos in the **Screen Door Installation & Replacement** project gallery (`image (1).png`, `bottom screen.png`).
+
+- The images were replaced with compressed WebP versions by hand in the Webflow CMS. The API can't compress CMS images: Webflow's asset compression only covers the asset library.
+- The replacements came in without alt text, so the next audit flagged them as "Alt text missing":
+  - **Storm & Entry Doors** (Services): the alt "Storm door installed on a home entrance" was already set, but the item was left in Draft with unpublished changes, so the live page had no alt. Published the item.
+  - **Screen door gallery** (Our Works): the new `image (1).webp` had no alt and had moved to the end of the gallery. Set alt "Sliding screen door, second view" and moved it back to 2nd place.
+- `bottom screen.png` ("Storm door with bottom screen") is no longer in the screen door gallery. Re-add it as WebP if it was removed by mistake.
+- Published both items and the site to yegcustomwindows.ca and www.yegcustomwindows.ca.
+
+### Still open: noindex pages in XML sitemap
+
+/promo and /thanks are noindex but still in the sitemap (SE Ranking error). The API token can't change sitemap settings (403). **To do (manual):** in each page's settings in the Webflow Designer, turn off sitemap indexing for Promo, Thanks and Style Guide, click Save, then publish.
+
 ## 2026-12-02: Alt text missing (site-wide)
 
 SE Ranking flagged images without alt text on 20 pages (home, about, promo, our-work, catalogue, contact, every service and location page, and both blog posts).
