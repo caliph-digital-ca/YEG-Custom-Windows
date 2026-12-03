@@ -2,6 +2,19 @@
 
 Changes made in Webflow to resolve SE Ranking site-audit issues. All were published to yegcustomwindows.ca and www.yegcustomwindows.ca.
 
+## 2026-12-03: Two winter blog posts published
+
+| Page | SEO title | Schema |
+|---|---|---|
+| /replace-windows-in-winter-edmonton | Can You Replace Windows in Winter in Edmonton? | Article + FAQPage |
+| /drafty-front-door-repair-or-replace-edmonton | Drafty Front Door? Repair or Replace in Edmonton | Article + FAQPage |
+
+- Built by duplicating /frost-inside-windows-edmonton and replacing the header and article (same `blog-*` classes). Source copy is in [content/blog](../content/blog/README.md).
+- Published at root URLs like the earlier posts, not the planned `/blog/...` slugs, because there is still no `/blog` folder.
+- `/window-replacement` doesn't exist, so the winter post links to /services/window-door-installation-and-repairs. It links to the frost post with a page link.
+- Removed the editor note "[confirm for winter jobs]" from the 30–60 minutes per unit sentence (and the "On our site, we note that" lead-in) before publishing.
+- Published the site to yegcustomwindows.ca and www.yegcustomwindows.ca.
+
 ## 2026-12-02: Image too big, and alt text on the replaced images
 
 SE Ranking flagged three oversized PNG photos in the CMS: the **Storm & Entry Doors** service image (`SLIDING-DOOR_1.png`, shown on most pages through the services list) and two photos in the **Screen Door Installation & Replacement** project gallery (`image (1).png`, `bottom screen.png`).
