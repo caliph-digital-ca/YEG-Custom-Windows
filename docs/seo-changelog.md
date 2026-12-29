@@ -2,17 +2,18 @@
 
 Changes made in Webflow to resolve SE Ranking site-audit issues. All were published to yegcustomwindows.ca and www.yegcustomwindows.ca.
 
-## 2026-12-29: Egress window rules blog post (draft, not published)
+## 2026-12-29: Egress window rules blog post published
 
 | Page | SEO title | Schema |
 |---|---|---|
 | /egress-window-rules-edmonton | Egress Window Rules in Edmonton & Alberta (2027) | Article + FAQPage |
 
-- Built in Webflow as a **draft** by duplicating /drafty-front-door-repair-or-replace-edmonton and replacing the header and article (same `blog-*` classes). Source copy is in [content/blog](../content/blog/README.md).
+- Built by duplicating /drafty-front-door-repair-or-replace-edmonton and replacing the header and article (same `blog-*` classes). Source copy is in [content/blog](../content/blog/README.md).
 - Uses a root URL like the earlier posts, because there is still no `/blog` folder.
 - The egress cost post (Blog 11) doesn't exist yet, so the sentence pointing to it was left out. The post links to /services/basement-egress-windows.
-- **Source check before publishing:** the source PDFs could not be opened from the build environment. Web search results for the City's Secondary Suite Design Guide matched the 0.35 m², 380 mm and 760 mm figures. The $5,000 permit threshold could not be confirmed.
-- **To do:** open the source links, confirm them for 2027, then turn off Draft in the page settings and publish the site.
+- **Source check:** the source PDFs could not be opened from the build environment. Web search results for the City's Secondary Suite Design Guide matched the 0.35 m², 380 mm and 760 mm figures. The $5,000 permit threshold could not be confirmed; the owner chose to publish as written.
+- Published the site to yegcustomwindows.ca and www.yegcustomwindows.ca.
+- **To do:** open the source links and confirm them for 2027.
 
 ## 2026-12-03: Two winter blog posts published
 
